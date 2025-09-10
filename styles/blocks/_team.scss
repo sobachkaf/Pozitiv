@@ -1,0 +1,12 @@
+@use '../helpers' as *;
+
+.team{
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(40);
+
+    &__button{
+        align-self: end;
+        min-width: rem(270);
+    }
+}

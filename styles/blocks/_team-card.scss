@@ -1,0 +1,68 @@
+@use '../helpers' as *;
+
+.team-card{
+    padding: rem(40) rem(35);
+    border: var(--border);
+    border-radius: var(--border-radius-large);
+    box-shadow: var(--shadow);
+    height: 100%;
+
+    @include mobile-s{
+        padding-inline: rem(50);
+    }
+
+    &__header{
+        display: flex;
+    }
+
+    &__img{
+        &:not(:last-child){
+            margin-right: rem(20);
+        }
+    }
+
+    &__info{
+        align-self: end;
+
+        &:not(:last-child){
+            margin-right: rem(5);
+        }
+    }
+
+    &__link{
+        @include flex-center;
+        @include square (rem(34));
+
+        flex-shrink: 0;
+        background-color: var(--color-dark);
+        color: var(--color-accent);
+        border-radius: 50%;
+        margin-left: auto;
+        align-self: start;
+
+        @include hover{
+            opacity: 0.8;
+        }
+    }
+
+    &__name{
+        font-size: rem(20);
+        color: var(--color-dark);
+        font-weight: 600;
+    }
+
+    &__post{
+        font-size: rem(18);
+    }
+
+    &__body{
+        margin-top: rem(28);
+        padding-top: rem(28);
+        border-top: var(--border);
+
+        @include mobile-s{
+            margin-top: rem(20);
+            padding-top: rem(20);
+        }
+    }
+}

@@ -1,0 +1,56 @@
+@use '../helpers' as *;
+
+.reviews-card{
+    --reviewCardCornerWidth: #{rem(40)};
+    --reviewCardCornerOffSetLeft: #{rem(50)} ;
+
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(48);
+    
+    @include tablet{
+        --reviewCardCornerWidth: #{rem(32)};
+        --reviewCardCornerOffSetLeft: #{rem(46)} ;
+
+    }
+
+    &__body{
+        position: relative;
+        padding: rem(50) rem(50);
+        border: #{rem(1)} solid var(--color-accent);
+        border-radius: var(--border-radius-large);
+
+        @include tablet{
+            padding: rem(30) rem(30);
+        }
+
+        &::after{
+            @include square(var(--reviewCardCornerWidth));
+
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: var(--reviewCardCornerOffSetLeft);
+            translate: 0 -50%;
+            background-color: var(--color-dark);
+            border: inherit;
+            rotate: 45deg;
+            clip-path: polygon(100% 0,0% 100%,100% 100%);
+        }
+    }
+
+    &__footer{
+        display: flex;
+        flex-direction: column;
+        padding-left: calc(var(--reviewCardCornerOffSetLeft) + var(--reviewCardCornerWidth) / 2);
+    }
+
+    &__name,
+    &__company{
+        font-style: normal;
+    }
+
+    &__name{
+        color:  var(--color-accent);
+    }
+}

@@ -1,0 +1,56 @@
+@use '../helpers' as *;
+
+.contact-us{
+    position: relative;
+    padding: rem(60) rem(100) rem(80);
+    background-color: var(--color-gray);
+    border-radius: var(--border-radius-large);
+    overflow-x: hidden;
+
+    @include mobile{
+        padding: rem(10) rem(30) rem(30);
+    }
+
+    &::after{
+        --contactUsImageY: #{rem(62)};
+
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 100%;
+        translate: -50% -50%;
+        height: calc(100% - var(--contactUsImageY) * 2);
+        aspect-ratio: 1;
+        background: url(../../images/contact-us.svg) center/contain no-repeat;
+
+        @include tablet{
+            display: none;
+        }
+    }
+    
+    &__form,
+    &__body{
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__form{
+        row-gap: rem(40);
+
+        @include mobile{
+            row-gap: rem(25);
+        }
+        
+        @include tablet-above{
+            max-width: rem(556);
+        }
+    }
+
+    &__body{
+        row-gap: rem(25);
+
+        @include mobile{
+            row-gap: rem(20);
+        }
+    }
+}

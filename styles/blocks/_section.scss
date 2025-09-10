@@ -1,0 +1,33 @@
+@use '../helpers' as *;
+
+.section{
+    padding-block: var(--section-padding-y);
+
+    &__header{
+        display: flex;
+        align-items: center;
+        column-gap: rem(40);
+
+        @include tablet{
+            flex-direction: column;
+            row-gap: rem(30);
+            text-align: center;
+        }
+
+        &:not(:last-child){
+            margin-bottom: rem(80);
+
+            @include tablet{
+                margin-bottom: rem(40);
+            }
+        }
+    }
+
+    &__description{
+        max-width: rem(580);
+    }
+
+    &--hidden-x{
+        overflow-x: hidden;
+    }
+}

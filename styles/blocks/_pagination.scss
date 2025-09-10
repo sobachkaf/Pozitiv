@@ -1,0 +1,24 @@
+@use '../helpers' as *;
+
+.pagination{
+    &__list{
+        display: flex;
+
+    }
+
+    &__button{
+        @include reset-button;
+        @include flex-center;
+        @include square(rem(24));
+
+        color: var(--color-light);
+
+        @include hover{
+            color: var(--color-accent);
+        }
+
+        &.is-current{
+            color: var(--color-accent);
+        }
+    }
+}

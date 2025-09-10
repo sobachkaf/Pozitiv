@@ -1,0 +1,121 @@
+@use '../helpers' as *;
+
+.process{
+    &__list{
+        display: flex;
+        flex-direction: column;
+        row-gap: rem(30);
+        counter-reset: custom-counter;
+        list-style: none;
+
+        @include mobile{
+            row-gap: rem(20);
+        }
+    }
+
+    &__item{
+        --counreContent:counter(custom-counter) ;
+
+        counter-increment: custom-counter;
+
+        &:nth-child(-n +9){
+            --counreContent: '0' counter(custom-counter) ;
+        }
+    }
+
+    &__accrodion{
+        padding: rem(40) rem(60);
+        background-color: var(--color-gray);
+        border: var(--border);
+        border-radius: var(--border-radius-large);
+        box-shadow: var(--shadow);
+        transition-duration: var(--transition-duration);
+
+        @include mobile{
+            padding: rem(30);
+        }
+
+        @include hover{
+            background-color: var(--color-accent);
+        }
+
+        &[open]{
+            background-color: var(--color-accent);
+
+            .process__accordion--ind::after{
+                rotate: 0deg;
+                transition-duration: 0.2s;
+            }
+        }
+
+        
+    }
+
+    &__accordion--header{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        column-gap: rem(40);
+        cursor: pointer;
+        user-select: none;
+        font-size: rem(30);
+
+        @include mobile{
+            font-size: rem(15);
+        }
+    }
+
+    &__accordion--title{
+        display: flex;
+        align-items: center;
+        column-gap: rem(25);
+        &::before{
+            content:var(--counreContent);
+            font-size: 2em;
+
+        }
+
+        @include mobile{
+            font-size: rem(15);
+        }
+    }
+
+    &__accordion--ind{
+        @include flex-center;
+        @include square(#{rem(58)});
+
+        @include mobile{
+            @include square(#{rem(30)});
+
+        }
+
+        flex-shrink: 0;
+        position: relative;
+        background-color: var(--color-gray);
+        border: var(--border);
+        border-radius: 50%;
+
+        &::before,
+        &::after{
+            @include abs-center;
+
+            content: '';
+            width: 50%;
+            height: 10%;
+            background-color: var(--color-dark);
+        }
+
+        &::after{
+            rotate: 90deg;
+            transition-duration: var(--transition-duration);
+        }
+    }
+
+    &__accordion-body{
+        margin-top: rem(25);
+        padding-top: rem(25);
+        border-top: var(--border);
+        transition-duration: var(--transition-duration);
+    }
+    
+}

@@ -1,0 +1,35 @@
+@use "./normalize";
+@use "./globals";
+@use "./fonst";
+@use "./utils";
+@use "./variables";
+
+@use "./blocks/header";
+@use "./blocks/button";
+@use "./blocks/burger-button";
+@use "./blocks/mobile-overlay";
+@use "./blocks/cross-button";
+@use "./blocks/section";
+@use "./blocks/hero";
+@use "./blocks/bcg";
+@use "./blocks/services";
+@use "./blocks/service-card";
+@use "./blocks/banner";
+@use "./blocks/grid";
+@use "./blocks/icon";
+@use "./blocks/studies";
+@use "./blocks/process";
+@use "./blocks/team";
+@use "./blocks/team-card";
+@use "./blocks/pagination";
+@use "./blocks/reviews";
+@use "./blocks/reviews-card";
+@use "./blocks/field";
+@use "./blocks/radious";
+@use "./blocks/radio";
+@use "./blocks/contact-us";
+@use "./blocks/footer";
+@use "./blocks/soc1als";
+@use "./blocks/subcribe-form";
+
+

@@ -1,0 +1,137 @@
+@use '../helpers' as *;
+
+.footer{
+    @include mobile-s{
+        padding-inline: 0;
+    }
+
+    width: 100%;
+    &__inner{
+        padding: rem(50) rem(60) rem(50);
+        color: var(--color-light);
+        background-color: var(--color-dark);
+        
+        @include mobile-above{
+            border-radius: var(--border-radius-large)  var(--border-radius-large) 0 0;
+        }
+
+        @include mobile{
+            padding: rem(50) var(--container-padding-x) rem(30);
+        }
+    }
+
+    &__navigation{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        column-gap: rem(30);
+
+        &:not(:last-child){
+            margin-bottom: rem(66);
+        }
+
+        @include mobile-s{
+            flex-direction: column;
+            align-items: center;
+            row-gap: rem(35);
+        }
+    }
+
+    &__menu-list{
+        display: flex;
+        align-items: center;
+        column-gap: rem(40);
+
+        @include mobile-s{
+            flex-direction: column;
+            column-gap: rem(15);
+            
+        }
+    }
+
+    &__logo{
+        @include mobile{
+            max-width: rem(100);
+        }
+    }
+
+    &__menu-link{
+        display: inline-flex;
+        align-items: center;
+        height: rem(30);
+        text-decoration: underline;
+
+        @include mobile{
+            font-size: rem(14);
+        }
+
+        @include hover{
+            color: var(--color-accent);
+        }
+    }
+
+    &__body{
+        display: flex;
+        justify-content: space-between;
+        column-gap: rem(50);
+
+        &:not(:last-child){
+            margin-bottom: rem(50);
+            padding-bottom: rem(50);
+            border-bottom: #{rem(1)} solid currentColor;
+        }
+
+        @include mobile-s{
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+
+    &__contacts{
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        row-gap: rem(30);
+
+        @include mobile-s{
+            align-items: center;
+            text-align: center;
+        }
+
+        &-title{
+            color: var(--color-dark);
+        }
+
+        &-body{
+            p{
+                --paragraphMarginBottom: 20px;
+            }
+
+            a{
+                @include hover{
+                    color: var(--color-accent);
+                }
+            }
+        }
+    }
+
+    &__extra{
+        display: flex;
+        column-gap: rem(40);
+
+        @include mobile-s{
+            flex-direction: column;
+            row-gap: rem(15);
+            align-items: center;
+            text-align: center;
+        }
+    }
+
+    &__privacy-policy-link{
+        text-decoration: underline;
+
+        @include hover{
+            color: var(--color-accent);
+        }
+    }
+}

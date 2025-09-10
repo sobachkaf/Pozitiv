@@ -1,0 +1,25 @@
+@use '../helpers' as *;
+
+
+.burger-button{
+    @include reset-button;
+    @include square(#{rem(48)});
+    @include hover{
+        background-color: var(--color-accent);
+    }
+
+    position: relative;
+    border-radius: var(--border-radius-small);
+    
+
+    &::after{
+        @include abs-center;
+
+        content: '';
+        width: 50%;
+        height: rem(2);
+        background-color: var(--color-dark);
+        border-radius: rem(5);
+        box-shadow: 0 #{rem(-8)}, 0 #{rem(8)};
+    }
+}
